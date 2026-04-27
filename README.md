@@ -1,5 +1,7 @@
 # lambda-benchmarker
 
+Note - Work-in-progress. Expect some bugs
+
 A CLI tool that benchmarks AWS Lambda cold start performance across all compatible Python runtimes and memory tiers, then recommends the optimal configuration for your function.
 
 ## Installation
