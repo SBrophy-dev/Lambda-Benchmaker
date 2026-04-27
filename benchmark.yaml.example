@@ -1,0 +1,17 @@
+# lambda-benchmarker configuration example
+# Copy to benchmark.yaml and edit as needed.
+# CLI flags always take precedence over values here.
+
+# Minimum % improvement in avg cold start required to continue to the next memory tier.
+# If going from 128 MB to 256 MB only saves 5% cold start time, and this is set to 10,
+# testing 512/1024/1769/3008 MB will be skipped for that runtime.
+min_improvement: 10.0
+
+# AWS region (overrides env/config default)
+# region: us-east-1
+
+# IAM role ARN — if omitted, the tool creates a minimal one automatically.
+# role_arn: arn:aws:iam::123456789012:role/my-lambda-role
+
+# Number of invocations per runtime/memory combination.
+iterations: 10

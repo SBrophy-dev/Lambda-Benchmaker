@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lambda-benchmarker"
+version = "0.1.0"
+description = "Benchmark AWS Lambda cold starts across runtime and memory configurations"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "typer>=0.12.0",
+    "boto3>=1.34.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.14.0",
+    "moto[lambda,iam]>=5.0.0",
+]
+
+[project.scripts]
+benchmarker = "benchmarker.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["benchmarker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

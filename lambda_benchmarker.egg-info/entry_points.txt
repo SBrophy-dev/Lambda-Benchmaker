@@ -1,0 +1,2 @@
+[console_scripts]
+benchmarker = benchmarker.cli:app
